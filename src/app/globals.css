@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Warm paper, near-black ink, one cobalt accent, hairline rules.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-paper: #f9f7f2;
+  --color-raised: #fefdfb;
+  --color-sunken: #f1eee6;
+  --color-ink: #16150f;
+  --color-ink-soft: #4a473f;
+  --color-ink-faint: #68645a;
+  --color-rule: #d9d4c8;
+  --color-accent: #1740c8;
+  --color-accent-strong: #102f9a;
+  --color-accent-tint: #e8ecfa;
+
+  /* One type scale for the whole site. */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-md: 1.125rem;
+  --text-md--line-height: 1.55;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.2;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 1.04;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: light;
+    /* Keeps in-page anchors clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* The skip link moves focus here; it should not draw a ring around the page. */
+  main:focus {
+    outline: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Components
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Centered column: 1120px of content plus side padding. */
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 75rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 22.5rem) {
+    .shell {
+      padding-inline: 1.25rem;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /*
+   * Opening section. On wide screens it sits beside the diagram and has to
+   * leave room for the first work heading at the bottom of the screen, so
+   * its spacing, name size and diagram height step down on shorter screens.
+   */
+  .hero {
+    --hero-pad-top: 3rem;
+    --hero-pad-bottom: 3.5rem;
+    --hero-name: 5.5rem;
+    --hero-space: 1;
+    --hero-figure-pad: 1.5rem;
+    --hero-diagram-max: none;
+  }
+
+  @media (min-width: 64rem) and (max-height: 820px) {
+    .hero {
+      --hero-pad-top: 1.75rem;
+      --hero-pad-bottom: 2rem;
+      --hero-name: 5rem;
+      --hero-space: 0.9;
+      --hero-figure-pad: 1rem;
+      --hero-diagram-max: 24.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) and (max-height: 720px) {
+    .hero {
+      --hero-pad-top: 1.25rem;
+      --hero-pad-bottom: 1.5rem;
+      --hero-name: 4.25rem;
+      --hero-space: 0.7;
+      --hero-figure-pad: 0.75rem;
+      --hero-diagram-max: 21.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero .dg {
+      max-height: var(--hero-diagram-max);
+    }
+  }
+
+  /* Small monospace label: section markers, figure titles, metric captions. */
+  .caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  /* Inline text link. */
+  .text-link {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color 150ms var(--ease-out-soft);
+  }
+
+  .text-link:hover {
+    color: var(--color-accent-strong);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Standalone link with an arrow: a 44px-tall target that still reads as text. */
+  .arrow-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    transition: color 150ms var(--ease-out-soft);
+  }
+
+  .arrow-link > span {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  .arrow-link:hover {
+    color: var(--color-accent-strong);
+  }
+
+  .arrow-link:hover > span {
+    text-decoration-thickness: 2px;
+  }
+
+  .arrow-link > svg {
+    flex: none;
+    transition: transform 200ms var(--ease-out-soft);
+  }
+
+  .arrow-link:hover > svg[data-nudge="right"] {
+    transform: translateX(3px);
+  }
+
+  .arrow-link:hover > svg[data-nudge="left"] {
+    transform: translateX(-3px);
+  }
+
+  .arrow-link:hover > svg[data-nudge="up-right"] {
+    transform: translate(2px, -2px);
+  }
+
+  /* Buttons */
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 2px;
+    padding: 0.625rem 1.125rem;
+    font-size: var(--text-base);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-ink);
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      border-color 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft);
+  }
+
+  .button:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .button-primary {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-raised);
+  }
+
+  .button-primary:hover {
+    border-color: var(--color-accent-strong);
+    background-color: var(--color-accent-strong);
+    color: var(--color-raised);
+  }
+
+  .button > svg {
+    flex: none;
+  }
+
+  /* ----------------------------------------------------------------
+     Diagrams: shared drawing vocabulary for every SVG figure.
+     Sizes are in SVG user units; each drawing is sized so that these
+     stay at roughly 11px or more on screen.
+     ---------------------------------------------------------------- */
+  .dg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .dg text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--color-ink);
+  }
+
+  .dg .dg-strong {
+    font-weight: 500;
+  }
+
+  .dg .dg-soft {
+    fill: var(--color-ink-soft);
+  }
+
+  .dg .dg-faint {
+    fill: var(--color-ink-faint);
+  }
+
+  .dg .dg-small {
+    font-size: 11px;
+  }
+
+  .dg .dg-caps {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    fill: var(--color-ink-faint);
+  }
+
+  /* The wide opening diagram is drawn on a larger canvas, so its captions are set larger. */
+  .dg-wide .dg-caps {
+    font-size: 12px;
+  }
+
+  /* Knocks out any line that runs behind a label. */
+  .dg .dg-halo {
+    paint-order: stroke;
+    stroke: var(--color-paper);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+
+  .dg .dg-value {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    fill: var(--color-ink);
+  }
+
+  .dg .dg-line {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1;
+  }
+
+  .dg .dg-line-soft {
+    fill: none;
+    stroke: var(--color-ink-faint);
+    stroke-width: 1;
+  }
+
+  .dg .dg-line-rule {
+    fill: none;
+    stroke: var(--color-rule);
+    stroke-width: 1;
+  }
+
+  .dg .dg-line-accent {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+  }
+
+  .dg .dg-dash {
+    stroke-dasharray: 2 4;
+  }
+
+  .dg .dg-box {
+    fill: var(--color-raised);
+    stroke: var(--color-ink);
+    stroke-width: 1;
+  }
+
+  .dg .dg-box-quiet {
+    fill: none;
+    stroke: var(--color-rule);
+    stroke-width: 1;
+  }
+
+  .dg .dg-box-accent {
+    fill: var(--color-accent-tint);
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+  }
+
+  .dg .dg-fill-ink {
+    fill: var(--color-ink);
+  }
+
+  .dg .dg-fill-accent {
+    fill: var(--color-accent);
+  }
+
+  .dg .dg-fill-paper {
+    fill: var(--color-paper);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion: one optional pulse that travels down the opening diagram once.
+   It only tints stages that are already drawn, so nothing is ever hidden
+   if the animation does not run. Nothing loops.
+   ------------------------------------------------------------------ */
+@keyframes dg-pulse {
+  0%,
+  100% {
+    fill: var(--color-raised);
+  }
+  40% {
+    fill: var(--color-accent-tint);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-pulse .dg-box {
+    animation: dg-pulse 900ms ease-in-out both;
+    animation-delay: calc(var(--i, 0) * 300ms + 600ms);
+  }
+}
+
+@media print {
+  .dg-pulse .dg-box {
+    animation: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
