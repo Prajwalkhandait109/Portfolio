@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useSyncExternalStore } from "react";
 
@@ -12,7 +12,7 @@ function applyTheme(sunset: boolean, animate = false) {
     transitionTimer = setTimeout(() => root.classList.remove("theme-changing"), 850);
   }
   root.dataset.theme = sunset ? "sunset" : "daylight";
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", sunset ? "#281e2b" : "#fff9ed");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", sunset ? "#231f3a" : "#fff9ed");
   window.dispatchEvent(new Event("portfolio-theme-change"));
 }
 function savedTheme() { try { return localStorage.getItem(key); } catch { return null; } }
