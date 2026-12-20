@@ -17,18 +17,14 @@ function applyTheme(sunset: boolean, animate = false) {
 }
 function savedTheme() { try { return localStorage.getItem(key); } catch { return null; } }
 function subscribe(notify: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const syncSystem = () => { if (!savedTheme()) applyTheme(media.matches); };
   const syncStorage = (event: StorageEvent) => {
-    if (event.key === key || event.key === null) applyTheme(savedTheme() === "sunset" || (!savedTheme() && media.matches));
+    if (event.key === key || event.key === null) applyTheme(savedTheme() === "sunset");
   };
   window.addEventListener("portfolio-theme-change", notify);
   window.addEventListener("storage", syncStorage);
-  media.addEventListener("change", syncSystem);
   return () => {
     window.removeEventListener("portfolio-theme-change", notify);
     window.removeEventListener("storage", syncStorage);
-    media.removeEventListener("change", syncSystem);
   };
 }
 

@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang={site.language} className={`${sans.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="flex min-h-svh flex-col font-sans">
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var t=window.matchMedia('(prefers-color-scheme: dark)').matches?'sunset':'daylight';try{var s=localStorage.getItem('portfolio-theme');if(s==='sunset'||s==='daylight')t=s;}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='sunset'?'#231f3a':'#fff9ed';})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var t='daylight';try{var s=localStorage.getItem('portfolio-theme');if(s==='sunset'||s==='daylight')t=s;}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='sunset'?'#231f3a':'#fff9ed';})();` }} />
         <div className="sunset-wash" aria-hidden="true" />
         <a
           href="#main"

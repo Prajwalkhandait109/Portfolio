@@ -31,7 +31,7 @@ Open http://localhost:3000. Pages reload as you edit.
 
 The introduction uses a dynamically loaded GSAP timeline for its illustrated workbench and CSS animation for the project scenes. The workbench supports gentle mouse-driven depth and pauses when offscreen or in a hidden tab. The workbench loops while visible; project-scene animations also loop. Both animation systems respect reduced-motion preferences.
 All copy and illustrations remain available without JavaScript or animation.
-The header offers daylight and sunset themes. The saved preference takes priority over the system colour scheme; theme transitions respect reduced motion.
+The header offers daylight and sunset themes. Daylight is the default regardless of the system colour scheme. Explicit theme choices are remembered; transitions respect reduced motion.
 
 ## Updating content
 
