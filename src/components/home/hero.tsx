@@ -46,7 +46,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <Link href="/" className="arrow-link mt-4 text-sm">
+          <Link href="/" className="arrow-link story-return-link mt-4 text-sm">
             <span>View the story</span>
             <ArrowRight />
           </Link>
