@@ -14,7 +14,7 @@ export const employer = {
   periodShort: "Jan 2026–present",
 } as const;
 
-export const workIntro = `Three systems I built as a ${employer.role} at ${employer.name}, ${employer.period}. The code belongs to my employer, so each one links to a write-up instead of a repository.`;
+export const workIntro = `Three systems I built as a ${employer.role} at ${employer.name}, ${employer.period}.`;
 
 const m = metrics;
 
@@ -30,15 +30,15 @@ export const caseStudies: CaseStudy[] = [
     descriptor: "Face recognition platform",
     metricKeys: ["faceInference"],
     home: {
-      outcome:
-        "I designed, built and deployed a face recognition platform that other applications integrate with.",
-      summary:
-        "Images are stored and queued, a worker runs the model, and the application gets its result by callback. Every search stays inside one organization’s enrolled faces.",
+      question: "What happens when images arrive faster than the model can process them?",
+      answer: "I queued inference jobs so the app could finish uploading without waiting for a match. Workers process the backlog and send results by callback. A busy queue can still delay the result.",
+      linkLabel: "See how Face AI handles uploads",
+      metricContext: "Model inference only; excludes queueing, search and callback delivery.",
       tools: ["FastAPI", "InsightFace", "ONNX Runtime", "pgvector", "RabbitMQ", "Docker Compose"],
       figure: {
         diagram: "face-scope",
         label: "Organization-scoped search",
-        caption: "A search is compared only with faces enrolled by the organization that sent it.",
+        caption: "Each worker searches only the requesting organization’s enrolled faces.",
       },
     },
     meta: {
@@ -58,13 +58,13 @@ export const caseStudies: CaseStudy[] = [
       "Docker Compose",
       "Linux",
     ],
-    lead: "Face AI lets integrated applications enroll people and find them again in new images. Two things shaped it: inference takes long enough that callers should not wait on it, and each organization’s faces have to stay separate. I designed, built and deployed the platform.",
+    lead: "I designed, built and deployed Face AI so applications could enroll people and identify them in new images. I moved inference outside the upload request and limited each search to the requesting organization’s enrollments.",
     sections: [
       {
         id: "how-it-works",
         label: "How it works",
         paragraphs: [
-          "Images come in through SFTPGo and are stored in MinIO, and each one is queued on RabbitMQ. A worker runs InsightFace models on ONNX Runtime, searches the enrolled faces held in PostgreSQL with pgvector, and saves the outcome.",
+          "For SFTP uploads, SFTPGo receives the image and MinIO stores it. RabbitMQ queues a processing job. A worker runs InsightFace models with ONNX Runtime and searches the organization’s enrolled face embeddings using PostgreSQL and pgvector.",
           "The platform also manages enrollments, handles duplicates and tracks a processing status for every image. It runs under Docker Compose on Linux.",
         ],
         figure: {
@@ -76,13 +76,13 @@ export const caseStudies: CaseStudy[] = [
       {
         id: "decision",
         label: "Design decision",
-        heading: "Process images asynchronously",
+        heading: "Why I queued inference",
         paragraphs: [
-          "Uploading an image does not wait for the model. The image is stored and queued, and the result reaches the application later through a callback. In between, the application can read the processing status.",
+          "The application can finish its upload without waiting for inference. It can check the job status or receive the result through a callback.",
         ],
         tradeoff: {
-          gain: "Callers are never held open while the model runs, and a burst of uploads waits in the queue instead of piling onto inference.",
-          cost: "The integrating application needs a callback endpoint and has to handle a result that arrives later.",
+          gain: "When uploads arrive in bursts, jobs can wait until a worker is available.",
+          cost: "A busy queue adds delay. Clients using callbacks need an endpoint and a way to match each result to its request.",
         },
       },
       {
@@ -102,14 +102,8 @@ export const caseStudies: CaseStudy[] = [
         id: "result",
         label: "Result",
         paragraphs: [
-          `Average model inference time was ${metricInText(m.faceInference)}. That covers the model step only. It is not total response time: queue wait, storage and callback delivery come on top.`,
+          `Model inference averaged ${metricInText(m.faceInference)}. End-to-end time also includes storage, queueing, search and callback delivery. The average does not show how long slower requests took.`,
         ],
-        aside: {
-          label: "Limitation",
-          paragraphs: [
-            "An average says nothing about slow cases, and it is not an accuracy measure. Under load, time to a result depends on the queue as well as the model.",
-          ],
-        },
       },
     ],
   },
@@ -120,15 +114,15 @@ export const caseStudies: CaseStudy[] = [
     descriptor: "Video evidence capture",
     metricKeys: ["recorderInstallations", "recorderDaily"],
     home: {
-      outcome:
-        "I built recording workflows that capture video evidence when a barcode is scanned or a GPIO signal fires.",
-      summary:
-        "Clips are retrieved by timestamp, with footage from before and after the trigger. When network storage is unavailable, recordings are saved locally and synchronized later.",
+      question: "Where does the footage go when network storage goes offline?",
+      answer: "I made the recorder save clips locally while disk space is available. When network storage returns, it syncs the clips. Until then, the device holds the only copy.",
+      linkLabel: "See how Order Recorder recovers",
+      metricContext: "Reported usage during the project, not a tested capacity.",
       tools: ["FFmpeg", "RTSP", "GPIO", "REST APIs"],
       figure: {
-        diagram: "recorder-timeline",
-        label: "Pre-roll and post-roll",
-        caption: "Footage is retrieved by timestamp, so a clip can begin before its trigger.",
+        diagram: "recorder-fallback",
+        label: "Storage fallback",
+        caption: "Clips stay on local disk until network storage returns.",
       },
     },
     meta: {
@@ -160,7 +154,7 @@ export const caseStudies: CaseStudy[] = [
           "If network storage is unavailable, the recorder writes the recording to local disk instead of failing. When the storage is reachable again, it synchronizes the local recordings.",
         ],
         tradeoff: {
-          gain: "A storage outage does not stop recording.",
+          gain: "Recording can continue during a network storage outage while local disk space is available.",
           cost: "Until synchronization finishes, those recordings exist only on the local device.",
         },
         figure: {
@@ -173,7 +167,7 @@ export const caseStudies: CaseStudy[] = [
         id: "result",
         label: "Result",
         paragraphs: [
-          `The recording workflows support ${metricInText(m.recorderInstallations)} and ${metricInText(m.recorderDaily)}. Both figures describe current use. Neither is a tested upper limit.`,
+          `At the time of this work, the system supported ${metricInText(m.recorderInstallations)} and handled ${metricInText(m.recorderDaily)}. These figures describe observed use.`,
         ],
         aside: {
           label: "Limitation",
@@ -191,15 +185,15 @@ export const caseStudies: CaseStudy[] = [
     descriptor: "Edge video analytics",
     metricKeys: ["gatewayFps"],
     home: {
-      outcome:
-        "I built a Raspberry Pi system for people counting, occupancy and restricted-area alerts.",
-      summary:
-        "YOLOv8 runs through ONNX Runtime on the Pi’s CPU. Centroid tracking and line-crossing logic turn its detections into counts and alerts.",
+      question: "Can a Raspberry Pi count people without a dedicated GPU?",
+      answer: "I ran YOLOv8 on the Pi’s CPU and tracked people as they crossed a line. Smaller frames let the detector run more often, at the cost of detail for distant people.",
+      linkLabel: "See how AI Gateway balances speed and detail",
+      metricContext: "Processing throughput, not detection accuracy.",
       tools: ["YOLOv8", "ONNX Runtime", "FastAPI", "React", "Redis", "Raspberry Pi 4"],
       figure: {
-        diagram: "gateway-line",
-        label: "Line-crossing count",
-        caption: "A person is counted when their tracked centroid crosses the counting line.",
+        diagram: "gateway-tradeoff",
+        label: "Input size trade-off",
+        caption: "Smaller frames cost less to process but retain less detail.",
       },
     },
     meta: {

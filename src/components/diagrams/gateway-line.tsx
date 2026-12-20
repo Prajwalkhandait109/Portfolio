@@ -82,7 +82,7 @@ export function GatewayLineDiagram() {
           track
         </text>
         <text x={84} y={legendY + 20} className="dg-small dg-soft">
-          centroid followed across frames
+          centroid across frames
         </text>
 
         <line x1={7} y1={legendY + 29} x2={7} y2={legendY + 43} className="dg-line-accent" />
@@ -90,7 +90,7 @@ export function GatewayLineDiagram() {
           count
         </text>
         <text x={84} y={legendY + 40} className="dg-small dg-soft">
-          when a track crosses the line
+          track crosses the line
         </text>
       </g>
     </Diagram>

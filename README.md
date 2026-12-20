@@ -1,18 +1,18 @@
 # Prajwal Khandait: portfolio
 
-A static portfolio site: one homepage and three case studies. It is built with
+A static portfolio site: an illustrated scrolling introduction, a full portfolio and three case studies. It is built with
 Next.js (App Router), TypeScript and Tailwind CSS, and exported as plain files.
 There is no server, database, API key or analytics.
 
 ## Requirements
 
-- Node.js 18.18 or newer (built and tested on 18.19.1)
+- Node.js satisfying `package.json` (verified with Node.js 24.19.0)
 - npm
 
 ## Install
 
 ```bash
-npm install
+npm ci
 ```
 
 ## Local development
@@ -23,6 +23,15 @@ npm run dev
 
 Open http://localhost:3000. Pages reload as you edit.
 
+## Routes
+
+- `/`: animated illustrated introduction with reduced-motion and static fallbacks.
+- `/portfolio/`: full portfolio, resume, selected work and contact information.
+- `/work/<slug>/`: engineering case studies.
+
+The introduction uses a dynamically loaded GSAP timeline for its illustrated workbench and CSS animation for the project scenes. The workbench supports gentle mouse-driven depth and pauses when offscreen or in a hidden tab. The workbench loops while visible; project-scene animations also loop. Both animation systems respect reduced-motion preferences.
+All copy and illustrations remain available without JavaScript or animation.
+
 ## Updating content
 
 All text, figures and links live in `src/content`. Change a value there and
@@ -32,7 +41,7 @@ every page, diagram, page description and share image that uses it follows.
 | --- | --- |
 | `profile.ts` | Name, role, opening copy, **availability line**, email, GitHub and LinkedIn links |
 | `metrics.ts` | Every quoted figure (0.79 s, 20+, 200+, 7–9 FPS) with its label, context and disclosure status |
-| `work.ts` | Employer, the intro to Selected work, and the three case studies |
+| `work.ts` | Employer, the intro to Industry experience, and the three case studies |
 | `projects.ts` | Public projects and whether each repository may be linked |
 | `experience.ts` | Internship entry, skill groups, education |
 | `site.ts` | Site title, description and navigation labels |
@@ -55,7 +64,8 @@ Things worth knowing:
 
 ## Adding the public resume
 
-The site shows no resume link until the file exists.
+The reviewed public resume is included at `public/Prajwal_Khandait_Resume.pdf`.
+The site shows no resume link when that file is absent at build time.
 
 1. Review the PDF. It will be downloadable by anyone, so it should not contain a phone number
    or anything else you would not publish.
@@ -103,7 +113,17 @@ static host does, including `404.html` and the base path.
 
 ## Static deployment
 
-Upload the contents of `out/` to any static host. Nothing else is required.
+1. Obtain the actual deployment URL from your static hosting provider.
+2. Set `NEXT_PUBLIC_SITE_URL` in `.env.local` to that URL, including any project path.
+3. Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`,
+   `npm run check` and `npm run check -- --strict`.
+4. Run `npm run preview` and inspect the exported pages and resume.
+5. Upload the contents of `out/` to the static host's publishing directory.
+
+The deployment URL is intentionally pending. A GitHub repository URL is not a
+site deployment URL. Do not publish a build with an invented canonical address.
+Build artifacts are excluded from the source repository; publish them through
+the hosting provider's build pipeline or artifact upload workflow.
 
 - Every page is a folder with an `index.html` (`/work/<slug>/index.html`), so direct links and
   refreshes work without rewrite rules.
@@ -113,23 +133,27 @@ Upload the contents of `out/` to any static host. Nothing else is required.
 
 ## Before publishing
 
-- [ ] Each figure in `src/content/metrics.ts` is cleared by the employer, then marked
-      `disclosure: "approved"`.
+- [x] All four professional metrics are approved for public disclosure by the portfolio owner
+      and marked `disclosure: "approved"`. Measurement scope and limitations remain attached.
 - [ ] The case-study wording in `src/content/work.ts` is accurate, in particular the sentences
       that say what a figure does and does not measure.
 - [ ] `NEXT_PUBLIC_SITE_URL` is set to the real address.
-- [ ] If a resume is published, it has been reviewed (no phone number).
+- [x] The included public resume has been reviewed by the portfolio owner.
 - [ ] The GitHub and LinkedIn links open the right profiles.
 - [ ] `npm run check -- --strict`, `npm run lint`, `npm run typecheck` and `npm run build` pass.
 
 ## Notes
 
-- **Versions.** Next.js 15, Tailwind CSS 4.1, ESLint 9 and typescript-eslint 8.55 are pinned
-  because they are the newest lines that run on Node 18. After moving to Node 20.19 or newer,
-  Next.js 16, the current Tailwind CSS 4 and ESLint 10 become available.
+- **Dependencies.** Versions are recorded in `package.json` and `package-lock.json`.
+  Use `npm ci` for a reproducible installation.
 - **Telemetry.** Next.js collects anonymous usage data during `dev` and `build`.
   `npx next telemetry disable` turns it off for this machine.
 - **Fonts.** Instrument Sans and IBM Plex Mono are self-hosted from `src/assets/fonts` under the
   SIL Open Font License. The licence texts are in the same folder.
-- **Working brief.** `Prajwal_Portfolio_Claude_Prompt.md` is listed in `.gitignore` and is not
-  part of the site.
+- **Repository hygiene.** Development prompts, local agent configuration, private files,
+  environment files (except the empty `.env.example` template), QA artifacts and builds
+  are excluded by `.gitignore`. Only the reviewed public resume is allowlisted.
+- **Windows.** Use `npm.cmd` if PowerShell blocks `npm.ps1`. In restricted execution
+  environments, Node's `os.userInfo()` can fail with `uv_os_get_passwd ENOMEM`, preventing
+  `tsx` from starting. Run the unchanged content checker in a normal local terminal;
+  do not remove validation or change dependencies to bypass this environment issue.

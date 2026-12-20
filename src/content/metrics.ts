@@ -20,23 +20,23 @@ export const metrics = {
     label: "Average model inference time",
     shortLabel: "avg. model inference",
     context: "The model step only. Not total response time.",
-    disclosure: "pending-review",
+    disclosure: "approved",
   },
   recorderInstallations: {
     figure: "20+",
     unitInText: "installations",
     label: "Installations supported",
     shortLabel: "installations",
-    context: "Current use, not a tested upper limit.",
-    disclosure: "pending-review",
+    context: "Reported usage during this work, not a tested upper limit.",
+    disclosure: "approved",
   },
   recorderDaily: {
     figure: "200+",
     unitInText: "recordings per day",
     label: "Recordings per day",
     shortLabel: "recordings per day",
-    context: "Current use, not a tested upper limit.",
-    disclosure: "pending-review",
+    context: "Reported usage during this work, not a tested upper limit.",
+    disclosure: "approved",
   },
   gatewayFps: {
     figure: "7–9",
@@ -46,7 +46,7 @@ export const metrics = {
     label: `On a Raspberry Pi 4 CPU at ${gatewayInputSize} input`,
     shortLabel: "Raspberry Pi 4 CPU",
     context: "YOLOv8 with ONNX Runtime. Applies to this hardware and input size only.",
-    disclosure: "pending-review",
+    disclosure: "approved",
   },
 } satisfies Record<string, Metric>;
 

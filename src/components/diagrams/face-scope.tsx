@@ -14,7 +14,7 @@ const BANDS = [
 const MATCH_DOT = 2;
 
 export function FaceScopeDiagram() {
-  const bandTop = 114;
+  const bandTop = 90;
   const bandH = 40;
   const dotStart = 134;
   const dotGap = 15;
@@ -22,7 +22,7 @@ export function FaceScopeDiagram() {
   return (
     <Diagram
       width={320}
-      height={238}
+      height={214}
       maxWidth={368}
       title="Organization-scoped search"
       summary="A search request sent by organization A is compared only with the faces organization A enrolled, where it finds its match. The faces enrolled by organizations B and C are not searched."
@@ -40,7 +40,7 @@ export function FaceScopeDiagram() {
       </text>
 
       <Arrow from={[21, 64]} to={[21, bandTop]} tone="accent" />
-      <text x={40} y={101} className="dg-caps">
+      <text x={40} y={81} className="dg-caps">
         ENROLLED FACES
       </text>
 

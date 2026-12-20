@@ -77,9 +77,11 @@ export type CaseStudy = {
   metricKeys: readonly MetricKey[];
   home: {
     /** What I shipped, in one sentence. */
-    outcome: string;
+    question: string;
     /** How it works, in one or two sentences. */
-    summary: string;
+    answer: string;
+    linkLabel: string;
+    metricContext: string;
     /** A few tools, most relevant first. */
     tools: string[];
     figure: FigureRef;

@@ -28,7 +28,7 @@ export function RecorderFallbackDiagram() {
         LOCAL DISK
       </text>
       <text x={320} y={11} textAnchor="end" className="dg-caps">
-        NETWORK STORAGE
+        NETWORK
       </text>
 
       {/* Lifelines */}

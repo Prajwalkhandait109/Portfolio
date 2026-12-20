@@ -9,7 +9,9 @@ export const MONOGRAM_PATH =
 export function Monogram({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="2" fill="var(--color-accent)" />
+      <rect width="32" height="32" rx="9" fill="var(--color-accent-strong)" />
+      <rect x="1" y="1" width="30" height="28" rx="8" fill="var(--color-accent)" />
+      <path d="M8 5h8" stroke="#9bbcff" strokeWidth="1.5" strokeLinecap="round" />
       <path d={MONOGRAM_PATH} fill="var(--color-raised)" />
     </svg>
   );

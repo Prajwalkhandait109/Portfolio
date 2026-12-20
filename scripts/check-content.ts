@@ -15,6 +15,7 @@ import { metricValue, metrics } from "../src/content/metrics";
 import { profile } from "../src/content/profile";
 import { projects } from "../src/content/projects";
 import { site } from "../src/content/site";
+import { storyChapters } from "../src/content/story";
 import type { CaseStudy, Metric } from "../src/content/types";
 import { caseStudies, workIntro } from "../src/content/work";
 
@@ -65,7 +66,7 @@ for (const slug of new Set(slugs)) {
 }
 
 // 3. Leftover placeholder text anywhere in the content
-const everything = JSON.stringify({ profile, site, workIntro, caseStudies, projects, experience, skills, education, metrics });
+const everything = JSON.stringify({ storyChapters, profile, site, workIntro, caseStudies, projects, experience, skills, education, metrics });
 for (const pattern of PLACEHOLDERS) {
   const match = everything.match(pattern);
   if (match) errors.push(`Placeholder text found in content: "${match[0]}".`);

@@ -10,11 +10,11 @@ import { Arrow, Diagram, step } from "./primitives";
 type Detail = "plain" | "tools";
 
 const STAGES = [
-  { name: "Image intake", plain: "image arrives and is stored", tools: "SFTPGo · MinIO" },
-  { name: "Queue", plain: "job waits for a free worker", tools: "RabbitMQ" },
-  { name: "Inference", plain: "model reads faces in the image", tools: "InsightFace · ONNX Runtime" },
-  { name: "Result", plain: "match looked up, status saved", tools: "pgvector search · PostgreSQL" },
-  { name: "Callback", plain: "result sent to the application", tools: "to the integrated application" },
+  { name: "Store image", plain: "image stored", tools: "SFTPGo · MinIO" },
+  { name: "Queue job", plain: "wait for worker", tools: "RabbitMQ" },
+  { name: "Run inference", plain: "model reads faces", tools: "InsightFace · ONNX Runtime" },
+  { name: "Find match + save", plain: "match and status saved", tools: "PostgreSQL / pgvector" },
+  { name: "Send callback", plain: "result to application", tools: "to application" },
 ] as const;
 
 const INFERENCE = 2;

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
+import { useActiveSection } from "./use-active-section";
 
 type MobileNavProps = {
   items: ReadonlyArray<{ label: string; href: string }>;
@@ -15,6 +16,7 @@ type MobileNavProps = {
  * layout switches to the desktop navigation.
  */
 export function MobileNav({ items, resumeHref }: MobileNavProps) {
+  const active = useActiveSection();
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
 
@@ -37,25 +39,30 @@ export function MobileNav({ items, resumeHref }: MobileNavProps) {
     function onBreakpoint() {
       if (desktop.matches) close();
     }
+    function onFocus(event: FocusEvent) {
+      if (!detailsRef.current?.contains(event.target as Node)) close();
+    }
 
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("focusin", onFocus);
     desktop.addEventListener("change", onBreakpoint);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("focusin", onFocus);
       desktop.removeEventListener("change", onBreakpoint);
     };
   }, [close]);
 
   const linkClass =
-    "flex min-h-12 items-center justify-between border-t border-rule text-md font-medium text-ink";
+    "header-nav-link mobile-nav-link flex min-h-12 items-center justify-between border-t border-rule text-md font-medium";
 
   return (
-    <details ref={detailsRef} className="group md:hidden">
+    <details ref={detailsRef} className="mobile-menu group md:hidden">
       <summary
         ref={summaryRef}
-        className="-mr-2 flex min-h-11 cursor-pointer list-none items-center gap-2.5 px-2 text-sm font-medium select-none [&::-webkit-details-marker]:hidden"
+        className="button button-primary cursor-pointer list-none text-sm select-none [&::-webkit-details-marker]:hidden"
       >
         Menu
         <svg
@@ -79,23 +86,24 @@ export function MobileNav({ items, resumeHref }: MobileNavProps) {
         </svg>
       </summary>
 
+      <button type="button" tabIndex={-1} aria-label="Close navigation" className="menu-backdrop" onClick={() => close(true)} />
       <nav
         aria-label="Primary"
-        className="absolute inset-x-0 top-full border-b border-ink bg-paper shadow-[0_12px_24px_-16px_rgb(22_21_15/0.35)]"
+        className="mobile-menu-panel absolute inset-x-0 top-full border-b border-rule bg-paper shadow-[0_12px_24px_-16px_rgb(22_21_15/0.35)]"
       >
         <ul className="shell pb-3">
           {items.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className={linkClass} onClick={() => close()}>
+              <Link href={item.href} className={linkClass} aria-current={active === item.href.split("#")[1] ? "location" : undefined} onClick={() => close()}>
                 {item.label}
               </Link>
             </li>
           ))}
           {resumeHref ? (
             <li>
-              <a href={resumeHref} className={linkClass} onClick={() => close()}>
+              <a href={resumeHref} className="button button-primary my-3 w-full" onClick={() => close()}>
                 Resume{" "}
-                <span className="caption">PDF</span>
+                <span className="caption text-current">PDF</span>
               </a>
             </li>
           ) : null}

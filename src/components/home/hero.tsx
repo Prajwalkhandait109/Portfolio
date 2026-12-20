@@ -1,9 +1,10 @@
+import { CaseStudyLink } from "@/components/case-study-link";
 import Link from "next/link";
-import { FaceFlowDiagram } from "@/components/diagrams";
+import { FaceStory } from "./face-story";
 import { Figure } from "@/components/figure";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { profile } from "@/content/profile";
-import { caseStudies, caseStudyPath, employer } from "@/content/work";
+import { caseStudies, caseStudyPath } from "@/content/work";
 import { getResume } from "@/lib/resume";
 
 export function Hero() {
@@ -19,18 +20,19 @@ export function Hero() {
         <div className="lg:col-span-5">
           <h1
             id="intro-heading"
-            className="text-[clamp(3.5rem,19vw,4.75rem)] leading-[0.92] font-semibold tracking-[-0.04em] md:text-[5.5rem] lg:text-(length:--hero-name)"
+            className="portfolio-name"
           >
             <span className="block">{profile.givenName}</span> <span className="block">{profile.familyName}</span>
           </h1>
 
-          <p className="mt-[calc(1.5rem*var(--hero-space))] text-lg leading-snug tracking-tight">
-            <span className="block font-semibold">{profile.role}</span>
-            <span className="sr-only"> · </span>
-            <span className="block">{profile.focus}</span>
+          <p className="role-highlight mt-[calc(1rem*var(--hero-space))]">
+            <span className="font-semibold">{profile.role}</span>
+            <span aria-hidden="true"> / </span>
+            <span>{profile.focus}</span>
           </p>
 
-          <p className="mt-[calc(1rem*var(--hero-space))] max-w-[34rem] text-md text-ink-soft">{profile.intro}</p>
+          <p className="mt-[calc(1rem*var(--hero-space))] text-lg font-medium leading-tight">{profile.home.hook}</p>
+          <p className="mt-[calc(0.75rem*var(--hero-space))] max-w-[34rem] text-base text-ink-soft">{profile.home.supporting}</p>
 
           {profile.availability ? (
             <p className="mt-[calc(1.25rem*var(--hero-space))] flex items-baseline gap-2.5 text-base font-medium">
@@ -40,13 +42,13 @@ export function Hero() {
           ) : null}
 
           <div className="mt-[calc(2rem*var(--hero-space))] flex flex-wrap gap-3">
-            <Link href="/#work" className="button button-primary">
-              View selected work
+            <Link href="/portfolio/#work" className="button button-primary">
+              View industry work
               <ArrowDown />
             </Link>
             {resume ? (
-              <a href={resume.href} className="button">
-                View resume{" "}
+              <a href={resume.href} className="button" aria-label="View resume (PDF)">
+                Resume{" "}
                 <span className="caption text-current">PDF</span>
               </a>
             ) : (
@@ -55,6 +57,11 @@ export function Hero() {
               </a>
             )}
           </div>
+
+          <Link href="/" className="arrow-link mt-4 text-sm">
+            <span>View the story</span>
+            <ArrowRight />
+          </Link>
 
           <ul className="mt-[calc(1rem*var(--hero-space))] flex flex-wrap gap-x-7">
             {[profile.links.github, profile.links.linkedin].map((link) => (
@@ -69,23 +76,20 @@ export function Hero() {
         </div>
 
         <Figure
-          number={1}
-          label="Face AI · Processing flow"
+          label="Face AI"
           className="max-w-[40rem] lg:col-span-7 lg:max-w-none"
           bodyClassName="py-(--hero-figure-pad)"
           caption={
             <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <span>
-                The face recognition platform I built at {employer.name}, from image intake to callback.
-              </span>
-              <Link href={caseStudyPath(faceAi)} className="arrow-link -my-2.5 text-sm">
+              <CaseStudyLink href={caseStudyPath(faceAi)} className="arrow-link -my-2.5 text-sm">
                 <span>Read the {faceAi.name} case study</span>
                 <ArrowRight />
-              </Link>
+              </CaseStudyLink>
             </span>
           }
         >
-          <FaceFlowDiagram detail="plain" layout="responsive" animate />
+          <p className="mb-6 max-w-[30rem] text-xl font-medium tracking-tight">{profile.home.flowIntro}</p>
+          <FaceStory />
         </Figure>
       </div>
     </section>

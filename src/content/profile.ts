@@ -12,8 +12,14 @@ export const profile = {
   role: "Software Engineer",
   focus: "Python Backend & Applied AI",
 
+  home: {
+    hook: "I build for busy queues, offline drives and small CPUs.",
+    supporting: "I built a face recognition API, a video recorder with local fallback, and a people counter that runs on a Raspberry Pi.",
+    flowIntro: "An image arrives. The app carries on. A worker checks for a match.",
+  },
+
   intro:
-    "I build Python APIs and computer vision systems, from people counting on a Raspberry Pi to face recognition services running in production.",
+    "I built and deployed a face recognition platform with Python and FastAPI. I also built a people counter that runs on a Raspberry Pi.",
 
   /**
    * AVAILABILITY: edit this one line when it changes.

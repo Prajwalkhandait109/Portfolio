@@ -1,3 +1,4 @@
+import { CaseStudyLink } from "@/components/case-study-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -57,21 +58,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   const next = caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
 
-  // Figures are numbered in the order they appear on the page.
-  const figureNumbers = new Map(
-    study.sections.filter((section) => section.figure).map((section, i) => [section.id, i + 1]),
-  );
-
-  return (
+return (
     <>
       <SiteHeader showName />
-      <main id="main" tabIndex={-1} className="flex-1">
+      <main id="main" tabIndex={-1} className="case-study-content flex-1">
         <article className="shell pt-6 lg:pt-10">
           <header className="grid gap-x-8 gap-y-5 pb-12 lg:grid-cols-12 lg:pb-16">
             <div className="lg:col-span-2">
-              <Link href="/#work" className="arrow-link text-sm">
+              <Link href="/portfolio/#work" className="arrow-link text-sm">
                 <ArrowLeft />
-                <span>Selected work</span>
+                <span>Industry experience</span>
               </Link>
             </div>
 
@@ -114,6 +110,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </dl>
           </header>
 
+          <div className={study.slug === "face-recognition-platform" ? "face-sections" : undefined}>
           {study.sections.map((section) => {
             const headingId = `${section.id}-heading`;
             return (
@@ -140,11 +137,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   {section.tradeoff ? (
                     <dl className="mt-7 grid border-t border-ink sm:grid-cols-2">
                       <div className="py-4 sm:pr-6">
-                        <dt className="caption">What it buys</dt>
+                        <dt className="caption">Benefit</dt>
                         <dd className="mt-2 text-ink-soft">{section.tradeoff.gain}</dd>
                       </div>
                       <div className="border-t border-rule py-4 sm:border-t-0 sm:border-l sm:pl-6">
-                        <dt className="caption">What it costs</dt>
+                        <dt className="caption">Trade-off</dt>
                         <dd className="mt-2 text-ink-soft">{section.tradeoff.cost}</dd>
                       </div>
                     </dl>
@@ -153,7 +150,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
                 {section.figure ? (
                   <Figure
-                    number={figureNumbers.get(section.id) ?? 1}
                     label={section.figure.label}
                     caption={section.figure.caption}
                     className={`${SIDE} mt-6 md:mt-0`}
@@ -175,18 +171,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </section>
             );
           })}
+          </div>
         </article>
 
         <nav aria-label="More" className="shell pb-20 lg:pb-24">
           <div className={`${ROW} gap-y-8 border-t border-ink pt-8`}>
             <div className={`${TEXT} lg:col-start-3`}>
               <p className="caption">Next case study</p>
-              <Link href={caseStudyPath(next)} className="arrow-link mt-1 text-lg">
+              <CaseStudyLink href={caseStudyPath(next)} className="arrow-link mt-1 text-lg">
                 <span>
                   {next.name}: {next.descriptor}
                 </span>
                 <ArrowRight />
-              </Link>
+              </CaseStudyLink>
             </div>
             <div className={SIDE}>
               <p className="caption">Contact</p>

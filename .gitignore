@@ -18,3 +18,40 @@ npm-debug.log*
 
 # project brief: working notes, not part of the site or the repository
 /Prajwal_Portfolio_Claude_Prompt.md
+/Prajwal_Portfolio_*_Prompt.md
+/Prajwal_Portfolio_Final_Polish.md
+/final polish.md
+
+# local agent configuration and private material
+/.agents/
+/.codex/
+/.aws/
+/private/
+*.key
+*.p12
+*.pfx
+
+# local QA output (public site images remain tracked)
+/screenshots/
+/qa-screenshots/
+/test-results/
+/playwright-report/
+/coverage/
+/lighthouse*.json
+/lighthouse*.html
+
+# temporary files and private resume copies
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+*Resume*.pdf
+*resume*.pdf
+!/public/Prajwal_Khandait_Resume.pdf
+/qa-reports/
+/qa-results/
+
+/Prajwal_Portfolio_Homepage_Story_Codex.md

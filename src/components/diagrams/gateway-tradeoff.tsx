@@ -53,7 +53,7 @@ export function GatewayTradeoffDiagram() {
       summary={`The same camera frame at two input sizes. At ${gatewayInputSize}, the size I chose, the frame has fewer pixels: frames are processed faster, but a person covers fewer pixels, so there is less detail. At a larger input size a person covers more pixels and there is more detail, but frames are processed more slowly.`}
     >
       <text x={0} y={11} className="dg-caps">
-        {`${gatewayInputSize} · CHOSEN`}
+        {`${gatewayInputSize}`}
       </text>
       <text x={rightX} y={11} className="dg-caps">
         LARGER INPUT

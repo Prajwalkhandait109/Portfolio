@@ -24,7 +24,7 @@ export default function NotFound() {
             <span>Go to the homepage</span>
             <ArrowRight />
           </Link>
-          <Link href="/#work" className="arrow-link text-base">
+          <Link href="/portfolio/#work" className="arrow-link text-base">
             <span>View selected work</span>
             <ArrowRight />
           </Link>
