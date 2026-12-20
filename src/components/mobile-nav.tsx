@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SectionLink } from "./section-link";
 import { useCallback, useEffect, useRef } from "react";
 import { useActiveSection } from "./use-active-section";
 
@@ -94,9 +94,9 @@ export function MobileNav({ items, resumeHref }: MobileNavProps) {
         <ul className="shell pb-3">
           {items.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className={linkClass} aria-current={active === item.href.split("#")[1] ? "location" : undefined} onClick={() => close()}>
+              <SectionLink href={item.href} className={linkClass} active={active === item.href.split("#")[1]} onSelect={() => close()}>
                 {item.label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
           {resumeHref ? (

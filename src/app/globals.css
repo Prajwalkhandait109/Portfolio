@@ -503,7 +503,8 @@
 }
 
 /* Illustrated introduction: independent of the full portfolio layout. */
-.case-navigation-status { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .65rem; max-width: calc(100vw - 2rem); padding: .85rem 1.1rem; border: 1px solid var(--color-rule); border-radius: 1rem; background: var(--color-paper); color: var(--color-accent); box-shadow: 0 8px 30px #18284020; font-size: .875rem; text-decoration: none !important; }
+.case-navigation-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; background: #18284033; backdrop-filter: blur(8px); pointer-events: none; }
+.case-navigation-status { display: flex; align-items: center; gap: .65rem; max-width: calc(100vw - 2rem); padding: .85rem 1.1rem; border: 1px solid var(--color-rule); border-radius: 1rem; background: var(--color-paper); color: var(--color-accent); box-shadow: 0 8px 30px #18284020; font-size: .875rem; text-decoration: none !important; }
 .case-loading-spinner { display: inline-block; flex: none; width: 1rem; height: 1rem; border: 2px solid #c7d4f1; border-top-color: var(--color-accent); border-radius: 50%; }
 .case-loading-layout { padding-top: 2.5rem; padding-bottom: 5rem; }
 .case-loading-label { display: flex; align-items: center; gap: .65rem; color: var(--color-accent); font-size: .875rem; }
@@ -622,3 +623,56 @@ header:has(.mobile-menu[open]) { backdrop-filter: none; background-color: var(--
  .story-header-actions { gap: .65rem; }
  .story-chapter { border-radius: 1.25rem; }
 }
+
+/* Sunset: warm dusk surfaces, peach accents, and cream text. */
+.site-header-actions { display: flex; align-items: center; gap: .85rem; }
+.theme-toggle { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; min-height: 44px; padding: .5rem .65rem; border: 1px solid var(--color-rule); border-radius: 999px; color: var(--color-accent); background: var(--color-paper); font-size: .75rem; font-weight: 600; cursor: pointer; }
+.theme-toggle:hover { background: var(--color-accent-tint); }
+.theme-sun { transform-origin: 12px 10px; }
+.sunset-wash { position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: 0; background: radial-gradient(ellipse at 50% 110%, #f6a55c80, #c66b6340 40%, transparent 75%); }
+html[data-theme="sunset"], html[data-theme="sunset"] .story-site {
+ --color-paper: #281e2b; --color-raised: #35283a; --color-sunken: #302431;
+ --color-ink: #fff0dd; --color-ink-soft: #d8bfb5; --color-ink-faint: #c5aaa5;
+ --color-rule: #68505d; --color-accent: #ffc08e; --color-accent-strong: #ffdab8; --color-accent-tint: #4d3440;
+ color-scheme: dark;
+}
+html[data-theme="sunset"] body { background: radial-gradient(ellipse at 90% 0%, #58313a, transparent 65vh), var(--color-paper); }
+html[data-theme="sunset"] .story-site { background: var(--color-paper); }
+html[data-theme="sunset"] .story-header { background: #281e2bf2; }
+html[data-theme="sunset"] .story-opening { background: radial-gradient(ellipse at 85% 55%, #75404466, transparent 65%); }
+html[data-theme="sunset"] .story-opening h1 span { color: var(--color-accent); }
+html[data-theme="sunset"] .story-ending { background: radial-gradient(ellipse at center, #74413c88, transparent 75%); }
+html[data-theme="sunset"] .chapter-queue { background: #332b41; --scene-sky: #413b58; --scene-body: #59506f; }
+html[data-theme="sunset"] .chapter-storage { background: #403039; --scene-sky: #5c3e43; --scene-body: #76504c; }
+html[data-theme="sunset"] .chapter-pi { background: #2d3735; --scene-sky: #3b5049; --scene-body: #4b695b; }
+html[data-theme="sunset"] .story-chapter { border-color: var(--color-rule); }
+html[data-theme="sunset"] .story-sticky > .caption { background: var(--color-raised); }
+html[data-theme="sunset"] .tech-label { fill: var(--color-ink); }
+html[data-theme="sunset"] .tech-outline { stroke: #b4a3b8; }
+html[data-theme="sunset"] .industry-row { background: #332b41; }
+html[data-theme="sunset"] .industry-row:nth-of-type(2) { background: #403039; }
+html[data-theme="sunset"] .industry-row:nth-of-type(3) { background: #2d3735; }
+html[data-theme="sunset"] .role-highlight,
+html[data-theme="sunset"] .figure-heading > span,
+html[data-theme="sunset"] .header-nav-link:hover,
+html[data-theme="sunset"] .header-nav-link:focus-visible { color: var(--color-accent); background: var(--color-accent-tint); }
+html[data-theme="sunset"] .button { box-shadow: 0 3px 0 #73505c; }
+html[data-theme="sunset"] .button-primary { color: #30202a; box-shadow: 0 4px 0 #a8674b; }
+html[data-theme="sunset"] .button-primary:hover { color: #30202a; }
+html[data-theme="sunset"] .case-loading-skeleton > div:not(.skeleton-columns),
+html[data-theme="sunset"] .skeleton-columns > div { background: var(--color-raised); }
+html[data-theme="sunset"] .theme-sun { transform: translateY(3px); }
+@keyframes sunset-shift { 0%,100% { opacity: 0; } 35% { opacity: .55; } }
+@media (prefers-reduced-motion: no-preference) {
+ html.theme-changing body, html.theme-changing header, html.theme-changing main, html.theme-changing section,
+ html.theme-changing article, html.theme-changing footer, html.theme-changing a, html.theme-changing button,
+ html.theme-changing p, html.theme-changing span, html.theme-changing h1, html.theme-changing h2,
+ html.theme-changing h3, html.theme-changing svg * { transition: background-color 700ms ease, color 700ms ease, border-color 700ms ease, fill 700ms ease, stroke 700ms ease; }
+ .theme-sun { transition: transform 650ms ease; }
+ html.theme-changing .sunset-wash { animation: sunset-shift 800ms ease both; }
+}
+
+@media (min-width: 48rem) and (max-width: 64rem) { .site-header-actions { gap: .5rem; } header .brand-name { max-width: 7rem; font-size: .7rem; } .header-nav-link { padding-inline: .65rem; } }
+@media (max-width: 40rem) { .site-header-actions, .story-header-actions { gap: .5rem; } .story-header { gap: .5rem; } .story-header > a:first-child { gap: .5rem; min-width: 0; } .story-header .brand-name { max-width: 6rem; } }
+@media (max-width: 24rem) { .story-header .brand-name { max-width: 4rem; font-size: .625rem; } .story-header .button { padding-inline: .75rem; gap: .35rem; } }
+@media print { .theme-toggle, .sunset-wash { display: none; } }

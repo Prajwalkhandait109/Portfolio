@@ -1,3 +1,4 @@
+import { ThemeToggle } from "./theme-toggle";
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { navigation } from "@/content/site";
@@ -27,9 +28,10 @@ export function SiteHeader({ showName = false }: SiteHeaderProps) {
           {showName ? <span className="brand-name">{profile.name}</span> : null}
         </Link>
 
-        <DesktopNav resumeHref={resume?.href ?? null} />
+        <div className="site-header-actions"><DesktopNav resumeHref={resume?.href ?? null} />
 
-        <MobileNav items={items} resumeHref={resume?.href ?? null} />
+        <ThemeToggle />
+        <MobileNav items={items} resumeHref={resume?.href ?? null} /></div>
       </div>
     </header>
   );

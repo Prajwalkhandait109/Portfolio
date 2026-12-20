@@ -5,10 +5,8 @@ import { Figure } from "@/components/figure";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { profile } from "@/content/profile";
 import { caseStudies, caseStudyPath } from "@/content/work";
-import { getResume } from "@/lib/resume";
 
 export function Hero() {
-  const resume = getResume();
   const faceAi = caseStudies[0];
 
   return (
@@ -46,16 +44,6 @@ export function Hero() {
               View industry work
               <ArrowDown />
             </Link>
-            {resume ? (
-              <a href={resume.href} className="button" aria-label="View resume (PDF)">
-                Resume{" "}
-                <span className="caption text-current">PDF</span>
-              </a>
-            ) : (
-              <a href={`mailto:${profile.email}`} className="button">
-                Email me
-              </a>
-            )}
           </div>
 
           <Link href="/" className="arrow-link mt-4 text-sm">
