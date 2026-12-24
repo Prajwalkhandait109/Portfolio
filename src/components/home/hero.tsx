@@ -3,11 +3,14 @@ import Link from "next/link";
 import { FaceStory } from "./face-story";
 import { Figure } from "@/components/figure";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "@/components/icons";
+import { statusLine } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { caseStudies, caseStudyPath } from "@/content/work";
+import { getResume } from "@/lib/resume";
 
 export function Hero() {
   const faceAi = caseStudies[0];
+  const resume = getResume();
 
   return (
     <section
@@ -32,6 +35,8 @@ export function Hero() {
           <p className="mt-[calc(1rem*var(--hero-space))] text-lg font-medium leading-tight">{profile.home.hook}</p>
           <p className="mt-[calc(0.75rem*var(--hero-space))] max-w-[34rem] text-base text-ink-soft">{profile.home.supporting}</p>
 
+          <p className="mt-[calc(0.75rem*var(--hero-space))] max-w-[34rem] text-base">{statusLine}</p>
+
           {profile.availability ? (
             <p className="mt-[calc(1.25rem*var(--hero-space))] flex items-baseline gap-2.5 text-base font-medium">
               <span aria-hidden="true" className="size-2 flex-none translate-y-[-1px] bg-accent" />
@@ -44,6 +49,11 @@ export function Hero() {
               View industry work
               <ArrowDown />
             </Link>
+            {resume ? (
+              <a href={resume.href} className="button">
+                View resume
+              </a>
+            ) : null}
           </div>
 
           <Link href="/" className="arrow-link story-return-link mt-4 text-sm">

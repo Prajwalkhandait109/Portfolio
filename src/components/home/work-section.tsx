@@ -5,7 +5,7 @@ import { Figure } from "@/components/figure";
 import { ArrowRight } from "@/components/icons";
 import { MetricList } from "@/components/metric-list";
 import type { CaseStudy } from "@/content/types";
-import { caseStudies, caseStudyPath, workIntro } from "@/content/work";
+import { caseStudies, caseStudyPath, labPath, workIntro } from "@/content/work";
 
 function WorkRow({ study }: { study: CaseStudy }) {
   const headingId = `work-${study.slug}`;
@@ -51,10 +51,16 @@ function WorkRow({ study }: { study: CaseStudy }) {
           <span className="sr-only">Built with </span>
           {study.home.tools.join(" · ")}
         </p>
-        <CaseStudyLink href={caseStudyPath(study)} className="arrow-link mt-3 text-base">
-          <span>{study.home.linkLabel}</span>
-          <ArrowRight />
-        </CaseStudyLink>
+        <div className="mt-3 flex flex-wrap gap-x-7">
+          <CaseStudyLink href={caseStudyPath(study)} className="arrow-link text-base">
+            <span>{study.home.linkLabel}</span>
+            <ArrowRight />
+          </CaseStudyLink>
+          <CaseStudyLink href={labPath(study)} className="arrow-link text-base">
+            <span>{study.lab.linkLabel}</span>
+            <ArrowRight />
+          </CaseStudyLink>
+        </div>
       </div>
 
       <Figure

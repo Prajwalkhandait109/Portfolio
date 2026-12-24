@@ -2,23 +2,24 @@
 
 import { useWorkbenchMotion } from "./use-workbench-motion";
 
-const generatedCode = [
-  "from fastapi import FastAPI",
-  "app = FastAPI()",
-  "@app.get('/health')",
-  "def health():",
-  "  return {'ok': True}",
+/** Face AI's worker in five lines of pseudocode. Conceptual, not the employer's source. */
+const workerSteps = [
+  "job = queue.next()",
+  "image = store.load(job)",
+  "faces = model.run(image)",
+  "match = search(org, faces)",
+  "callback(job, match)",
 ];
 
-/** A conceptual engineering workbench, not a diagram of any individual project. */
+/** A conceptual workbench: one Face AI job on screen, and a small board beside it. */
 export function EngineeringWorkbench() {
   const { root } = useWorkbenchMotion();
   return (
     <figure ref={root} className="engineering-workbench">
       <div className="bench-stage">
       <svg viewBox="0 0 600 470" role="img" aria-labelledby="workbench-title workbench-description">
-        <title id="workbench-title">From code to the real world</title>
-        <desc id="workbench-description">An illustrated AI coding session on a laptop: a prompt asks for an API, the assistant thinks, then Python code types out line by line with a following cursor. A signal travels to a connected computing board. This is an animation, not a live AI service.</desc>
+        <title id="workbench-title">One job through Face AI, simplified</title>
+        <desc id="workbench-description">An illustrated laptop shows a background worker in five steps: take a job from the queue, load its image, run the model, search the requesting organization, and send the result by callback. A signal then travels to a connected computing board. This is an illustration, not running code.</desc>
         <defs>
           <linearGradient id="bench-screen" x2="1" y2="1"><stop stopColor="#263d61" /><stop offset="1" stopColor="#14243d" /></linearGradient>
           <linearGradient id="bench-base" x2="0" y2="1"><stop stopColor="#edf5df" /><stop offset="1" stopColor="#d2e7d5" /></linearGradient>
@@ -43,22 +44,22 @@ export function EngineeringWorkbench() {
         <path d="m160 107 239-36v174l-239 36Z" fill="url(#bench-screen)" />
         <g transform="matrix(1,-0.15,0,1,174,119)">
           <circle cx="0" cy="0" r="3" fill="#ffb889" /><circle cx="12" cy="0" r="3" fill="#e8d893" /><circle cx="24" cy="0" r="3" fill="#9bd9bd" />
-          <text x="45" y="4" className="bench-screen-label" fill="#bdcef0">AI agent</text>
+          <text x="45" y="4" className="bench-screen-label" fill="#bdcef0">Face AI worker</text>
           <path d="M-1 15h210" stroke="#496080" />
           <g className="bench-prompt">
             <rect x="0" y="22" width="207" height="25" rx="5" fill="#354c70" />
-            <text x="8" y="39" className="bench-screen-prompt" fill="#fff9ed">Build a Python API.</text>
+            <text x="8" y="39" className="bench-screen-prompt" fill="#fff9ed"># One job, start to finish</text>
           </g>
           <g className="bench-code" fontFamily="monospace" fontSize="12">
-            {generatedCode.map((line, index) => <g key={line} transform={`translate(0, ${65 + index * 18})`}>
+            {workerSteps.map((line, index) => <g key={line} transform={`translate(0, ${65 + index * 18})`}>
               <clipPath id={`bench-code-line-${index}`}><rect className="bench-code-reveal" data-width={line.length * 7.2} data-characters={line.length} x="0" y="-13" width="210" height="17" /></clipPath>
               <text clipPath={`url(#bench-code-line-${index})`} fill={["#b9ceff", "#a5e2c5", "#ffd29d", "#b9ceff", "#a5e2c5"][index]} textLength={line.length * 7.2} lengthAdjust="spacingAndGlyphs" xmlSpace="preserve">{line}</text>
             </g>)}
           </g>
           <path d="M0-11v14" transform="translate(146,137)" stroke="#fff9ed" strokeWidth="2" className="bench-cursor" />
           <g className="bench-thinking" opacity="0" fill="#c6b7ff"><circle cx="4" cy="60" r="2" /><circle cx="14" cy="60" r="2" /><circle cx="24" cy="60" r="2" /></g>
-          <text x="0" y="155" className="bench-screen-label bench-generating" fill="#c6b7ff" opacity="0">Generating code...</text>
-          <text x="0" y="155" className="bench-screen-label bench-complete" fill="#a5e2c5">Draft ready for review</text>
+          <text x="0" y="155" className="bench-screen-label bench-generating" fill="#c6b7ff" opacity="0">Working on a job...</text>
+          <text x="0" y="155" className="bench-screen-label bench-complete" fill="#a5e2c5">Result sent by callback</text>
         </g>
         <g transform="matrix(1,-0.16,0.9,0.7,174,301)" fill="#4263a0" stroke="#a9c0ef" strokeWidth="1">
           {[0, 1, 2].map(row => Array.from({ length: 10 }, (_, col) => <rect key={`${row}-${col}`} x={col * 20} y={row * 12} width="16" height="8" rx="2" />))}
@@ -88,7 +89,7 @@ export function EngineeringWorkbench() {
         <circle cx="113" cy="218" r="4" fill="#c7dbc5" /><circle cx="524" cy="229" r="3" fill="#b7c9f1" />
       </svg>
       </div>
-      <figcaption><span className="caption">A builder, at heart.</span><p>From an idea on screen to software in the real world.</p></figcaption>
+      <figcaption><p>What a Face AI worker does with each image, simplified.</p></figcaption>
     </figure>
   );
 }

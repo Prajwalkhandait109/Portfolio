@@ -1,9 +1,11 @@
 import { CaseStudyLink } from "@/components/case-study-link";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { DiagramById } from "@/components/diagrams";
 import { Figure } from "@/components/figure";
+import { LabSection } from "@/components/labs";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { MetricList } from "@/components/metric-list";
 import { SiteFooter } from "@/components/site-footer";
@@ -58,11 +60,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   const next = caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
 
-return (
+  return (
     <>
       <SiteHeader showName />
       <main id="main" tabIndex={-1} className="case-study-content flex-1">
-        <article className="shell pt-6 lg:pt-10">
+        <article className={`shell pt-6 lg:pt-10 tone-${study.lab.id}`}>
           <header className="grid gap-x-8 gap-y-5 pb-12 lg:grid-cols-12 lg:pb-16">
             <div className="lg:col-span-2">
               <Link href="/portfolio/#work" className="arrow-link text-sm">
@@ -114,8 +116,8 @@ return (
           {study.sections.map((section) => {
             const headingId = `${section.id}-heading`;
             return (
+              <Fragment key={section.id}>
               <section
-                key={section.id}
                 id={section.id}
                 aria-labelledby={headingId}
                 className={`${ROW} gap-y-4 border-t border-rule py-10 lg:py-14`}
@@ -169,6 +171,8 @@ return (
                   </aside>
                 ) : null}
               </section>
+              {section.id === "decision" ? <LabSection lab={study.lab} /> : null}
+              </Fragment>
             );
           })}
           </div>

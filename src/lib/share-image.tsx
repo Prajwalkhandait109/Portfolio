@@ -32,12 +32,12 @@ export type ShareImageContent = {
 };
 
 const color = {
-  paper: "#f9f7f2",
+  paper: "#fff9ed",
   raised: "#fefdfb",
   ink: "#16150f",
-  soft: "#4a473f",
-  faint: "#68645a",
-  accent: "#1740c8",
+  soft: "#48546a",
+  faint: "#526079",
+  accent: "#234bb7",
 };
 
 const fontDir = path.join(process.cwd(), "src", "assets", "fonts", "og");
