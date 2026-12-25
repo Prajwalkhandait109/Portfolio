@@ -40,7 +40,7 @@ export function Hero() {
           ) : null}
 
           <div className="mt-[calc(2rem*var(--hero-space))] flex flex-wrap gap-3">
-            <Link href="/portfolio/#work" className="button button-primary">
+            <Link href="/#work" className="button button-primary">
               View industry work
               <ArrowDown />
             </Link>

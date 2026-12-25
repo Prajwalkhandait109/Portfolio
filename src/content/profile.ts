@@ -25,7 +25,7 @@ export const profile = {
    * AVAILABILITY: edit this one line when it changes.
    * Set it to null to hide the line completely.
    */
-  availability: "Open to full-time backend and applied AI roles in India." as string | null,
+  availability: "Open to full-time backend and applied AI roles." as string | null,
 
   email: "khandaitprajwal@gmail.com",
 

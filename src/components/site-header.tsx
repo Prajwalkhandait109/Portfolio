@@ -14,7 +14,7 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ showName = false }: SiteHeaderProps) {
   const resume = getResume();
-  const items = navigation.map((item) => ({ label: item.label, href: `/portfolio/#${item.id}` }));
+  const items = navigation.map((item) => ({ label: item.label, href: `/#${item.id}` }));
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-sm">

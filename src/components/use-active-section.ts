@@ -33,5 +33,5 @@ export function useActiveSection() {
       window.removeEventListener("hashchange", schedule);
     };
   }, [pathname]);
-  return pathname.startsWith("/work/") ? "work" : pathname.replace(/\/$/, "") === "/portfolio" ? section : "";
+  return pathname.startsWith("/work/") ? "work" : ["/", "/portfolio"].includes(pathname.replace(/\/$/, "") || "/") ? section : "";
 }

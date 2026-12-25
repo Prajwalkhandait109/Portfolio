@@ -65,7 +65,7 @@ return (
         <article className="shell pt-6 lg:pt-10">
           <header className="grid gap-x-8 gap-y-5 pb-12 lg:grid-cols-12 lg:pb-16">
             <div className="lg:col-span-2">
-              <Link href="/portfolio/#work" className="arrow-link text-sm">
+              <Link href="/#work" className="arrow-link text-sm">
                 <ArrowLeft />
                 <span>Industry experience</span>
               </Link>
