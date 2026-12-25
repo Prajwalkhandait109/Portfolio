@@ -66,6 +66,19 @@ export type CaseStudySection = {
   };
 };
 
+export type LabId = "queue" | "storage" | "tracking";
+
+/** An interactive simulation. The logic is in src/lib/sim, the interface in src/components/labs. */
+export type Lab = {
+  id: LabId;
+  heading: string;
+  intro: string;
+  /** What the model leaves out. Always shown beneath it. */
+  assumptions: string;
+  /** Text of the links that lead to it. */
+  linkLabel: string;
+};
+
 export type CaseStudy = {
   /** URL segment: /work/<slug>/ */
   slug: string;
@@ -96,6 +109,8 @@ export type CaseStudy = {
   /** The problem and my contribution. */
   lead: string;
   sections: CaseStudySection[];
+  /** Shown after the design decision. */
+  lab: Lab;
 };
 
 export type Project = {

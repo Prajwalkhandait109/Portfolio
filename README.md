@@ -25,9 +25,9 @@ Open http://localhost:3000. Pages reload as you edit.
 
 ## Routes
 
-- `/`: animated illustrated introduction with reduced-motion and static fallbacks.
+- `/`: opens with role, employer, availability, resume and one line of proof per system, then an illustrated introduction with reduced-motion and static fallbacks.
 - `/portfolio/`: full portfolio, resume, selected work and contact information.
-- `/work/<slug>/`: engineering case studies.
+- `/work/<slug>/`: engineering case studies, each with an interactive simulation at `#try-it`.
 
 The introduction uses a dynamically loaded GSAP timeline for its illustrated workbench and CSS animation for the project scenes. The workbench supports gentle mouse-driven depth and pauses when offscreen or in a hidden tab. The workbench loops while visible; project-scene animations also loop. Both animation systems respect reduced-motion preferences.
 All copy and illustrations remain available without JavaScript or animation.
@@ -54,6 +54,12 @@ Things worth knowing:
   the case studies insert them with `metricInText(...)`.
 - **Case studies.** Each one should stay between 180 and 300 words. `npm run check` counts them.
   A case study's URL is `/work/<slug>/`, so changing a `slug` changes its address.
+- **Simulations.** Each case study has a `lab` in `work.ts` with its heading, introduction and
+  assumptions. The logic is plain TypeScript in `src/lib/sim`, covered by `npm test`; the
+  interface is in `src/components/labs`. They are simplified models: keep the assumptions
+  line accurate, and do not present their settings as measurements. Lab copy is not part of
+  the case study word count. Nothing moves until the reader presses play, and with reduced
+  motion the play button gives way to the position slider.
 - **Project links.** A repository button appears only when the project has a
   `repository` with `safeToLink: true`. The Department of Justice Chatbot has no
   repository entry on purpose; add one only after the repository has been cleaned up.
@@ -97,6 +103,7 @@ and rebuild. If the address includes a path, as a GitHub Pages project site does
 npm run lint         # ESLint
 npm run typecheck    # TypeScript
 npm run check        # content: word counts, placeholder text, open review items
+npm test             # logic behind the simulations
 ```
 
 `npm run check -- --strict` also fails while any review item is still open. Use it as the last

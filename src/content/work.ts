@@ -1,4 +1,4 @@
-import { gatewayInputSize, metricInText, metrics } from "./metrics";
+import { faceTestMachine, gatewayInputSize, metricInText, metrics } from "./metrics";
 import type { CaseStudy } from "./types";
 
 /**
@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
       question: "What happens when images arrive faster than the model can process them?",
       answer: "I queued inference jobs so the app could finish uploading without waiting for a match. Workers process the backlog and send results by callback. A busy queue can still delay the result.",
       linkLabel: "See how Face AI handles uploads",
-      metricContext: "Model inference only; excludes queueing, search and callback delivery.",
+      metricContext: "Model inference only, on a desktop CPU; excludes queueing, search and callback delivery.",
       tools: ["FastAPI", "InsightFace", "ONNX Runtime", "pgvector", "RabbitMQ", "Docker Compose"],
       figure: {
         diagram: "face-scope",
@@ -65,7 +65,7 @@ export const caseStudies: CaseStudy[] = [
         label: "How it works",
         paragraphs: [
           "For SFTP uploads, SFTPGo receives the image and MinIO stores it. RabbitMQ queues a processing job. A worker runs InsightFace models with ONNX Runtime and searches the organization’s enrolled face embeddings using PostgreSQL and pgvector.",
-          "The platform also manages enrollments, handles duplicates and tracks a processing status for every image. It runs under Docker Compose on Linux.",
+          "Cameras track each person before sending an image, which avoids duplicates. The platform also manages enrollments and tracks a processing status for every image.",
         ],
         figure: {
           diagram: "face-flow",
@@ -78,7 +78,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Design decision",
         heading: "Why I queued inference",
         paragraphs: [
-          "The application can finish its upload without waiting for inference. It can check the job status or receive the result through a callback.",
+          "The application finishes its upload without waiting for inference, then checks the job status or receives a callback.",
         ],
         tradeoff: {
           gain: "When uploads arrive in bursts, jobs can wait until a worker is available.",
@@ -86,11 +86,18 @@ export const caseStudies: CaseStudy[] = [
         },
       },
       {
+        id: "reliability",
+        label: "Reliability",
+        paragraphs: [
+          "Jobs survive a worker failure, failed callbacks are retried, and I cut the delay in fetching new images by changing how they reach the API.",
+        ],
+      },
+      {
         id: "search-scope",
         label: "Search scope",
         heading: "Why search scope matters",
         paragraphs: [
-          "Every search is limited to the organization that made the request. A face is compared only with faces that organization enrolled, so a match cannot come from another organization’s data. It also leaves fewer candidates to compare.",
+          "A face is compared only with faces enrolled by the organization that made the request, so a match cannot come from another organization’s data.",
         ],
         figure: {
           diagram: "face-scope",
@@ -102,10 +109,17 @@ export const caseStudies: CaseStudy[] = [
         id: "result",
         label: "Result",
         paragraphs: [
-          `Model inference averaged ${metricInText(m.faceInference)}. End-to-end time also includes storage, queueing, search and callback delivery. The average does not show how long slower requests took.`,
+          `Model inference averaged ${metricInText(m.faceInference)} on ${faceTestMachine}. End-to-end time also includes storage, queueing, search and callback delivery. The average does not show how long slower requests took.`,
         ],
       },
     ],
+    lab: {
+      id: "queue",
+      heading: "Send it a burst of images",
+      intro: "Change how the images arrive and how many workers there are, then see who ends up waiting.",
+      assumptions: `Every job takes the measured ${metricInText(m.faceInference)} average, and adding workers does not slow the others down, which shared hardware would not guarantee. Storage, search and callback time are left out.`,
+      linkLabel: "Try the queue",
+    },
   },
   {
     slug: "video-evidence-capture",
@@ -115,7 +129,7 @@ export const caseStudies: CaseStudy[] = [
     metricKeys: ["recorderInstallations", "recorderDaily"],
     home: {
       question: "Where does the footage go when network storage goes offline?",
-      answer: "I made the recorder save clips locally while disk space is available. When network storage returns, it syncs the clips. Until then, the device holds the only copy.",
+      answer: "I made the recorder save clips locally while disk space is available. When network storage returns, it syncs the clips. The camera’s SD card keeps its own recording as a backup.",
       linkLabel: "See how Order Recorder recovers",
       metricContext: "Reported usage during the project, not a tested capacity.",
       tools: ["FFmpeg", "RTSP", "GPIO", "REST APIs"],
@@ -152,10 +166,11 @@ export const caseStudies: CaseStudy[] = [
         heading: "Save locally when storage is offline",
         paragraphs: [
           "If network storage is unavailable, the recorder writes the recording to local disk instead of failing. When the storage is reachable again, it synchronizes the local recordings.",
+          "Footage is recorded in segments to avoid losing clips, and the camera also records to its own SD card.",
         ],
         tradeoff: {
           gain: "Recording can continue during a network storage outage while local disk space is available.",
-          cost: "Until synchronization finishes, those recordings exist only on the local device.",
+          cost: "Until synchronization finishes, those clips are not on network storage. If the device fails, they have to be retrieved from the SD card.",
         },
         figure: {
           diagram: "recorder-fallback",
@@ -172,11 +187,18 @@ export const caseStudies: CaseStudy[] = [
         aside: {
           label: "Limitation",
           paragraphs: [
-            "Local fallback narrows the window for losing footage but does not close it. Local disk space is finite, and a device that fails before synchronizing takes its unsynchronized recordings with it.",
+            "Local fallback narrows the window for losing footage but does not close it. Local disk space is finite, and a device that fails before synchronizing takes its unsynchronized clips with it. I can still retrieve that footage from the camera’s SD card, for as long as the card keeps it.",
           ],
         },
       },
     ],
+    lab: {
+      id: "storage",
+      heading: "Take the network away",
+      intro: "Set how long network storage is offline and how much the device can hold. Then see which clips survive.",
+      assumptions: "One clip is recorded per step, and two local clips synchronize per step once the network returns. If the device fails, a replacement carries on recording. The SD card keeps everything here; a real one has limited space. These are example settings, not measurements of Order Recorder.",
+      linkLabel: "Try an outage",
+    },
   },
   {
     slug: "edge-video-analytics",
@@ -222,7 +244,7 @@ export const caseStudies: CaseStudy[] = [
         label: "Design decision",
         heading: "Use a small input size",
         paragraphs: [
-          `Input resolution sets the cost of every frame. A smaller input gives the model fewer pixels to process, so each frame finishes sooner. Centroid tracking matches people between consecutive frames, so it needs frames to arrive often. I chose ${gatewayInputSize} to keep the frame rate up.`,
+          `Input resolution sets the cost of every frame. A smaller input gives the model fewer pixels to process, so each frame finishes sooner. Centroid tracking matches people between consecutive frames, so it needs frames to arrive often. I started from the camera’s default size and reduced it to ${gatewayInputSize} to keep the frame rate up.`,
         ],
         tradeoff: {
           gain: "More frames per second, which centroid tracking depends on.",
@@ -248,6 +270,13 @@ export const caseStudies: CaseStudy[] = [
         },
       },
     ],
+    lab: {
+      id: "tracking",
+      heading: "Slow the camera down",
+      intro: "This runs a real centroid tracker in your browser. Lower the frame rate and watch when it starts losing people.",
+      assumptions: "The people are invented and detection is perfect, so only the tracking is being tested. The speeds and the match limit are example settings, not AI Gateway’s, and the counts say nothing about its accuracy.",
+      linkLabel: "Try the tracker",
+    },
   },
 ];
 
@@ -257,4 +286,11 @@ export function getCaseStudy(slug: string): CaseStudy | undefined {
 
 export function caseStudyPath(study: Pick<CaseStudy, "slug">): string {
   return `/work/${study.slug}/`;
+}
+
+/** In-page anchor of the simulation on every case study. */
+export const LAB_ANCHOR = "try-it";
+
+export function labPath(study: Pick<CaseStudy, "slug">): string {
+  return `${caseStudyPath(study)}#${LAB_ANCHOR}`;
 }

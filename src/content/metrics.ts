@@ -12,6 +12,9 @@ import type { Metric } from "./types";
 /** Model input size used by AI Gateway. A setting, not a measurement. */
 export const gatewayInputSize = "256\u00a0×\u00a0256";
 
+/** The machine the Face AI figure was measured on. */
+export const faceTestMachine = "an Intel Core i5-14500 desktop with no dedicated GPU";
+
 export const metrics = {
   faceInference: {
     figure: "0.79",
@@ -19,7 +22,7 @@ export const metrics = {
     unitInText: "seconds",
     label: "Average model inference time",
     shortLabel: "avg. model inference",
-    context: "The model step only. Not total response time.",
+    context: `The model step only, on ${faceTestMachine}. Not total response time.`,
     disclosure: "approved",
   },
   recorderInstallations: {

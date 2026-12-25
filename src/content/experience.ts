@@ -10,7 +10,7 @@ export const experience = {
   period: employer.period,
   summary: [
     `${namedProjects}, described above, come from this role.`,
-    "Earlier, on Ethernet CRM, I integrated PayU payments, automated invoice generation and contributed to IP allocation workflows using Node.js, Express.js and MySQL.",
+    "In the same internship, on Ethernet CRM, I integrated PayU payments, automated invoice generation and contributed to IP allocation workflows using Node.js, Express.js and MySQL.",
   ],
 } as const;
 
@@ -33,3 +33,6 @@ export const education = {
     "President of the Gaganvedhi Astronomy Club",
   ],
 } as const;
+
+/** Who, where and since when, in one line. Shown at the top of the introduction and the portfolio. */
+export const statusLine = `${employer.role} at ${employer.name}, ${employer.period}. ${education.degree}, ${education.date}.`;
